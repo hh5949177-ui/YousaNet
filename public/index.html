@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101114">
+<title>WHYA FILM — Discover your next story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar">
+ <a class="brand" href="#home" aria-label="WHYA FILM home"><span class="brand-mark"><i></i><i></i><i></i></span><span>WHYA<span class="brand-light">FILM</span></span></a>
+ <nav class="desktop-nav"><a class="active" href="#home">Beranda</a><a href="#explore">Jelajahi</a><a href="#mylist">Daftar Saya</a></nav>
+ <div class="top-actions"><button class="icon-btn" id="searchToggle" aria-label="Cari"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><div class="search-wrap" id="searchWrap"><input id="searchInput" placeholder="Cari film atau genre..." autocomplete="off"></div><button class="theme-btn" id="themeToggle" aria-label="Ganti tema"><svg viewBox="0 0 24 24"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.6 8.6 0 1 0 20.5 15.2Z"/></svg></button><div class="avatar">W</div></div>
+</header>
+<main id="home">
+ <section class="hero" id="hero">
+  <div class="hero-image" id="heroImage"></div><div class="hero-shade"></div>
+  <div class="hero-content"><div class="eyebrow"><span class="live-dot"></span> PILIHAN EDITOR <span class="eyebrow-line"></span> <span id="heroTag">OPEN MOVIE</span></div>
+   <h1 id="heroTitle">Big Buck<br><em>Bunny.</em></h1><p class="hero-meta" id="heroMeta">2008 <span>•</span> Animation <span>•</span> 10 min</p><p class="hero-desc" id="heroDesc">Temukan cerita yang membuat harimu lebih berwarna.</p>
+   <div class="hero-buttons"><button class="primary-btn" id="heroPlay"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg> Putar sekarang</button><button class="secondary-btn" id="heroInfo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg> Detail</button></div>
+  </div><div class="hero-pagination" id="heroPagination"></div><div class="hero-bottom-label"><span>WHYA ORIGINAL SELECTION</span><span>01 / 04</span></div>
+ </section>
+ <section class="quick-stats"><div><span class="stat-icon">✦</span><span><b>Discover</b><small>Temukan cerita baru</small></span></div><div><span class="stat-icon">◈</span><span><b>Curated</b><small>Pilihan yang dikurasi</small></span></div><div><span class="stat-icon">⌁</span><span><b>Any screen</b><small>Nyaman di semua perangkat</small></span></div></section>
+ <section class="content-section" id="explore"><div class="section-heading"><div><div class="section-kicker">YOUR NEXT FAVORITE</div><h2>Jelajahi <span>koleksi.</span></h2></div><a class="see-all" href="#library">Lihat semua <span>↗</span></a></div>
+ <div class="chips" id="genreChips"></div>
+ <div class="shelf-head"><h3 id="shelfTitle">Pilihan untukmu</h3><div class="shelf-controls"><button class="round-control" data-scroll="-1" aria-label="Sebelumnya">‹</button><button class="round-control" data-scroll="1" aria-label="Berikutnya">›</button></div></div>
+ <div class="movie-row" id="movieRow"></div>
+ </section>
+ <section class="content-section trending-section" id="library"><div class="section-heading"><div><div class="section-kicker">MORE TO EXPLORE</div><h2>Ruang <span>cerita.</span></h2></div><span class="count-label" id="countLabel">04 TITLES</span></div><div class="library-grid" id="libraryGrid"></div></section>
+ <section class="mylist-section" id="mylist"><div><div class="section-kicker">KEEP YOUR PICKS CLOSE</div><h2>Daftar <span>favorit.</span></h2><p>Simpan film yang ingin kamu tonton nanti.</p></div><div class="saved-list" id="savedList"><div class="empty-state"><span>♡</span><b>Belum ada koleksi tersimpan</b><small>Tekan ikon hati pada film untuk menambahkannya.</small></div></div></section>
+ <section class="add-source"><div class="add-copy"><span class="section-kicker">YOUR OWN LIBRARY</span><h2>Punya video <span>sendiri?</span></h2><p>Tambahkan video milikmu atau sumber yang memang kamu punya izin untuk tayangkan.</p></div><button class="secondary-btn" id="addSourceBtn">＋ Tambah video</button></section>
+</main>
+<footer><a class="brand footer-brand" href="#home"><span class="brand-mark"><i></i><i></i><i></i></span><span>WHYA<span class="brand-light">FILM</span></span></a><span>Stories are better when shared.</span><span>© 2026 WHYA FILM</span></footer>
+<div class="modal-backdrop" id="detailModal"><div class="detail-modal"><button class="close-btn" data-close="detailModal">×</button><div class="modal-backdrop-image" id="modalBackdrop"></div><div class="modal-body"><span class="section-kicker" id="modalTag">OPEN MOVIE</span><h2 id="modalTitle"></h2><p class="modal-meta" id="modalMeta"></p><p id="modalDesc"></p><div class="modal-actions"><button class="primary-btn" id="modalPlay">▶ Putar</button><button class="secondary-btn" id="modalSave">♡ Simpan</button></div></div></div></div>
+<div class="modal-backdrop" id="playerModal"><div class="player-modal"><button class="close-btn player-close" data-close="playerModal">×</button><div class="video-stage"><video id="videoPlayer" controls playsinline preload="metadata"></video><div class="video-placeholder" id="videoPlaceholder"><div class="loader-ring"></div><span>Menyiapkan pemutar...</span></div></div><div class="player-caption"><div><span class="section-kicker">NOW PLAYING</span><h3 id="playerTitle"></h3></div><span class="quality-pill">AUTO QUALITY</span></div></div></div>
+<div class="modal-backdrop" id="addModal"><div class="form-modal"><button class="close-btn" data-close="addModal">×</button><span class="section-kicker">PERSONAL LIBRARY</span><h2>Tambahkan video.</h2><p>Gunakan file video atau URL streaming yang kamu miliki atau berhak gunakan.</p><form id="addForm"><label>Judul video<input required name="title" placeholder="Contoh: Film dokumenter saya"></label><label>URL video<input required name="video" type="url" placeholder="https://.../video.mp4"></label><label>URL poster (opsional)<input name="poster" type="url" placeholder="https://.../poster.jpg"></label><label>Genre<select name="genre"><option>Drama</option><option>Action</option><option>Animation</option><option>Documentary</option><option>Comedy</option><option>Sci-Fi</option></select></label><button class="primary-btn form-submit" type="submit">Simpan ke koleksi</button></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>
